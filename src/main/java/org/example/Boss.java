@@ -1,0 +1,96 @@
+package org.example;
+
+import java.util.List;
+
+public class Boss {
+    protected int health;
+    protected int baseDamage;
+    protected int poisonStacks = 0;
+    protected int weaknessStacks = 0;
+    protected int bleedingStacks = 0;
+    protected int maxHealth;
+
+    public Boss(int health, int baseDamage) {
+        this.health = health;
+        this.baseDamage = baseDamage;
+        this.maxHealth = health;
+    }
+
+    public void takeDamage(int damage) {
+        health -= damage + (bleedingStacks * 5);
+    }
+
+    public void attack(List<Hero> heroes) {
+        int remainingDamage = baseDamage - (weaknessStacks * 5);
+        if(remainingDamage <= 0) return;
+        for (Hero hero : heroes) {
+            if (!hero.isAlive()) continue;
+            int heroHP = hero.getHealth();
+            if (remainingDamage >= heroHP) {
+                remainingDamage -= heroHP;
+                hero.takeDamage(heroHP);
+            } else {
+                hero.takeDamage(remainingDamage);
+                break;
+            }
+        }
+    }
+
+    public void takeStackDamage() {
+        if (poisonStacks == 0) return;
+        int damage = poisonStacks * 10;
+        takeDamage(damage);
+    }
+
+    public int getBaseDamage() {
+        return baseDamage;
+    }
+
+    public int getBleedingStacks() {
+        return bleedingStacks;
+    }
+
+    public void setBleedingStacks(int bleedingStacks) {
+        this.bleedingStacks = bleedingStacks;
+    }
+
+    public void addBleedingStacks(int bleedingStacks) {
+        this.bleedingStacks += bleedingStacks;
+    }
+
+    public void setBaseDamage(int baseDamage) {
+        this.baseDamage = baseDamage;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    public int getPoisonStacks() {
+        return poisonStacks;
+    }
+
+    public void setPoisonStacks(int poisonStacks) {
+        this.poisonStacks = poisonStacks;
+    }
+
+    public void addPoisonStack(int poisonStacks) {
+        this.poisonStacks += poisonStacks;
+    }
+
+    public int getWeaknessStacks() {
+        return weaknessStacks;
+    }
+
+    public void setWeaknessStacks(int weaknessStacks) {
+        this.weaknessStacks = weaknessStacks;
+    }
+
+    public void addWeaknessStack(int weaknessStacks) {
+        this.weaknessStacks += weaknessStacks;
+    }
+}
