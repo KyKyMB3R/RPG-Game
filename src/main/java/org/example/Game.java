@@ -6,10 +6,9 @@ import java.util.List;
 
 public class Game {
 
-    protected Boss boss;
-    protected BattleResult battleResult = null;
-    protected int round = 0;
-    protected int hitsInRound;
+    private Boss boss;
+    private BattleResult battleResult = null;
+    private int round = 0;
 
     List<Hero> party = new ArrayList<>();
 
@@ -21,8 +20,8 @@ public class Game {
         boss = new Boss(hp, attack);
     }
 
-    public BattleResult gameResult(int valueRounds) { // бой по прописанным правилам и проверка результата боя
-        if(valueRounds <= 0) throw new IllegalArgumentException("Отрицательное количество раундов");
+    public BattleResult tackeGameResult(int valueRounds) { // бой по прописанным правилам и проверка результата боя
+        if (valueRounds <= 0) throw new IllegalArgumentException("Отрицательное количество раундов");
         while (battleResult == null) {
 
             party.stream()
@@ -67,12 +66,19 @@ public class Game {
 
         if (boss.getHealth() <= 0) {
             battleResult = BattleResult.WIN;
-        } else if (!party.getLast().isAlive()) {
+        } else if (!checkIsAlive()) {
             battleResult = BattleResult.LOSE_DEFEAT;
         } else if (round == valueRounds) {
             battleResult = BattleResult.LOSE_ROUNDS;
         }
 
         return battleResult;
+    }
+    public boolean checkIsAlive(){
+        boolean isAlive = true;
+        List<Hero> checkList = party.stream()
+                .filter(Hero::isAlive).toList();
+        if(checkList.isEmpty()) isAlive = false;
+        return isAlive;
     }
 }

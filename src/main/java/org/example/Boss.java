@@ -3,12 +3,14 @@ package org.example;
 import java.util.List;
 
 public class Boss {
-    protected int health;
-    protected int baseDamage;
-    protected int poisonStacks = 0;
-    protected int weaknessStacks = 0;
-    protected int bleedingStacks = 0;
-    protected int maxHealth;
+    private int health;
+    private int baseDamage;
+    private int poisonStacks = 0;
+    private int weaknessStacks = 0;
+    private int bleedingStacks = 0;
+    int maxHealth;
+    final int bleedingDamage = 5;
+    final int weaknessValue = 5;
 
     public Boss(int health, int baseDamage) {
         this.health = health;
@@ -17,12 +19,12 @@ public class Boss {
     }
 
     public void takeDamage(int damage) {
-        health -= damage + (bleedingStacks * 5);
+        health -= damage + (bleedingStacks * bleedingDamage);
     }
 
     public void attack(List<Hero> heroes) {
-        int remainingDamage = baseDamage - (weaknessStacks * 5);
-        if(remainingDamage <= 0) return;
+        int remainingDamage = baseDamage - (weaknessStacks * weaknessValue);
+        if (remainingDamage <= 0) return;
         for (Hero hero : heroes) {
             if (!hero.isAlive()) continue;
             int heroHP = hero.getHealth();
