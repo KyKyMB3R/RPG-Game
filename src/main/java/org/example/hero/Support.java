@@ -1,8 +1,10 @@
-package org.example;
+package org.example.hero;
+
+import org.example.attack.MagicAttack;
 
 import java.util.List;
 
-public class Support extends Hero implements MagicAttack{
+public class Support extends Hero implements MagicAttack {
 
     public Support() {
         super(30, "Саппорт");

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.hero;
 
 public class SuperHero extends Hero {
     public SuperHero() {

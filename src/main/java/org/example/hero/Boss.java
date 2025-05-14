@@ -1,4 +1,4 @@
-package org.example;
+package org.example.hero;
 
 import java.util.List;
 
@@ -9,8 +9,8 @@ public class Boss {
     private int weaknessStacks = 0;
     private int bleedingStacks = 0;
     int maxHealth;
-    final int bleedingDamage = 5;
-    final int weaknessValue = 5;
+    final static int BLEEDING_DAMAGE = 5;
+    final static int WEAKNESS_DAMAGE = 5;
 
     public Boss(int health, int baseDamage) {
         this.health = health;
@@ -18,12 +18,12 @@ public class Boss {
         this.maxHealth = health;
     }
 
-    public void takeDamage(int damage) {
-        health -= damage + (bleedingStacks * bleedingDamage);
+    public void takeDamage(int damage, int bonusDamage) {
+        health -=  bonusDamage + damage + (bleedingStacks * BLEEDING_DAMAGE);
     }
 
     public void attack(List<Hero> heroes) {
-        int remainingDamage = baseDamage - (weaknessStacks * weaknessValue);
+        int remainingDamage = baseDamage - (weaknessStacks * WEAKNESS_DAMAGE);
         if (remainingDamage <= 0) return;
         for (Hero hero : heroes) {
             if (!hero.isAlive()) continue;
@@ -41,7 +41,7 @@ public class Boss {
     public void takeStackDamage() {
         if (poisonStacks == 0) return;
         int damage = poisonStacks * 10;
-        takeDamage(damage);
+        takeDamage(damage, 0);
     }
 
     public int getBaseDamage() {

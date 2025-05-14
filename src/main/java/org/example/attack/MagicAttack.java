@@ -1,4 +1,7 @@
-package org.example;
+package org.example.attack;
+
+import org.example.hero.Boss;
+import org.example.hero.Hero;
 
 import java.util.List;
 

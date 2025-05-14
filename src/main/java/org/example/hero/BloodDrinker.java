@@ -1,4 +1,7 @@
-package org.example;
+package org.example.hero;
+
+import org.example.attack.MagicAttack;
+import org.example.attack.MeleeAttack;
 
 import java.util.List;
 
@@ -6,6 +9,7 @@ public class BloodDrinker extends Hero implements MagicAttack, MeleeAttack {
     public BloodDrinker() {
         super(20, "Кровопийца");
     }
+    final static int MELEE_DAMAGE = 5;
 
     @Override
     public void useMagic(Boss boss, List<Hero> party) {
@@ -27,10 +31,8 @@ public class BloodDrinker extends Hero implements MagicAttack, MeleeAttack {
     @Override
     public void useMelee(Boss boss) {
         if (!isAlive) return;
-    int damage = 40;
     this.takeDamage(5);
-    int totalDamage = damage + this.getBonusDamage();
-    boss.takeDamage(totalDamage);
+    boss.takeDamage(MELEE_DAMAGE, this.getBonusDamage());
 
     }
 }

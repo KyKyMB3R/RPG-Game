@@ -1,5 +1,11 @@
 package org.example;
 
+import org.example.attack.MagicAttack;
+import org.example.attack.MeleeAttack;
+import org.example.attack.RangedAttack;
+import org.example.hero.Boss;
+import org.example.hero.Hero;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

@@ -1,12 +1,16 @@
-package org.example;
-import java.util.Random;
-import java.util.stream.IntStream;
+package org.example.hero;
+import org.example.attack.MeleeAttack;
+import org.example.attack.RangedAttack;
 
-public class Assassin extends Hero implements RangedAttack, MeleeAttack{
+import java.util.Random;
+
+public class Assassin extends Hero implements RangedAttack, MeleeAttack {
 
     public Assassin() {
         super(30, "Ассасин");
     }
+
+    final static int BASE_DAMAGE_DAGGER = 15;
 
 
     @Override
@@ -29,7 +33,7 @@ public class Assassin extends Hero implements RangedAttack, MeleeAttack{
             }
         }
 
-        boss.takeDamage(bonus+15); // 15 базовая атака
+        boss.takeDamage(BASE_DAMAGE_DAGGER, bonus); // 15 базовая атака
         clearBonusDamage();
     }
 

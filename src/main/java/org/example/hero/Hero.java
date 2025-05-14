@@ -1,4 +1,4 @@
-package org.example;
+package org.example.hero;
 
 public abstract class Hero {
     protected int health;
