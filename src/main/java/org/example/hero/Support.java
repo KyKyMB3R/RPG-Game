@@ -12,7 +12,6 @@ public class Support extends Hero implements MagicAttack {
 
     @Override
     public void useMagic(Boss boss, List<Hero> party) {
-        if (!isAlive) return;
         party.stream()
                 .filter(hero -> hero != this && isAlive())
                 .forEach(hero -> hero.heal(10));

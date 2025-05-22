@@ -13,7 +13,7 @@ public class BloodDrinker extends Hero implements MagicAttack, MeleeAttack {
 
     @Override
     public void useMagic(Boss boss, List<Hero> party) {
-        if (!isAlive) return;
+
         party.stream()
                 .filter(hero -> hero != this && isAlive())
                 .findFirst()
@@ -23,14 +23,13 @@ public class BloodDrinker extends Hero implements MagicAttack, MeleeAttack {
                     } else {
                         int wound = firstHero.getHealth() / 2;
                         firstHero.takeDamage(wound);
-                        firstHero.addBonusDamage(1);
+                        firstHero.addBonusDamage(wound);
                     }
                 });
     }
 
     @Override
     public void useMelee(Boss boss) {
-        if (!isAlive) return;
     this.takeDamage(5);
     boss.takeDamage(MELEE_DAMAGE, this.getBonusDamage());
 

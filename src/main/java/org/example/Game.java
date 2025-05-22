@@ -26,21 +26,24 @@ public class Game {
         boss = new Boss(hp, attack);
     }
 
-    public BattleResult tackeGameResult(int valueRounds) { // бой по прописанным правилам и проверка результата боя
+    public BattleResult getGameResult(int valueRounds) { // бой по прописанным правилам и проверка результата боя
         if (valueRounds <= 0) throw new IllegalArgumentException("Отрицательное количество раундов");
         while (battleResult == null) {
 
             party.stream()
+                    .filter(Hero::isAlive)
                     .filter(hero -> hero instanceof MagicAttack)          //маги первые
                     .map(hero -> (MagicAttack) hero)
                     .forEach(magicHero -> magicHero.useMagic(boss, party));
 
             party.stream()
+                    .filter(Hero::isAlive)
                     .filter(hero -> hero instanceof RangedAttack)         //ренжевики вторые
                     .map(hero -> (RangedAttack) hero)
                     .forEach(rangedHero -> rangedHero.useRanged(boss));
 
             party.stream()
+                    .filter(Hero::isAlive)
                     .filter(hero -> hero instanceof MeleeAttack)            //ближняки ласт
                     .map(hero -> (MeleeAttack) hero)
                     .forEach(meleeHero -> meleeHero.useMelee(boss));

@@ -12,15 +12,11 @@ public class Spearman extends Hero implements MeleeAttack, RangedAttack {
 
     @Override
     public void useMelee(Boss boss) {
-        if (!isAlive) return;
-
         boss.addBleedingStacks(1);
     }
 
     @Override
     public void useRanged(Boss boss) {
-        if (!isAlive) return;
-
         boss.takeDamage(BASE_SPEAR_DAMAGE, bonusDamage);
     }
 }

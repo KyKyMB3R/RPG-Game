@@ -22,14 +22,14 @@ public class HotaruHaganezuka extends Hero implements MeleeAttack, RangedAttack,
 
     @Override
     public void useMelee(Boss boss) {
-        if (!isAlive) return;
+
         boss.takeDamage(sharpness * DAMAGE_BY_SWORD, bonusDamage);
         sharpness++;
     }
 
     @Override
     public void useRanged(Boss boss) {
-        if (!isAlive) return;
+
         if (hasAnvil) boss.takeDamage(DAMAGE_BY_ANVIL, bonusDamage);
         this.hasAnvil = false;
     }

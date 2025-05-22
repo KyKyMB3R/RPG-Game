@@ -10,12 +10,6 @@ public class Archer extends Hero implements RangedAttack {
 
     @Override
     public void useRanged(Boss boss) {
-        if(!isAlive) return;
-
-        int bonus = getBonusDamage();
-
         boss.takeDamage(BASE_ARROW_DAMAGE * 3, bonusDamage);
-
-
     }
 }

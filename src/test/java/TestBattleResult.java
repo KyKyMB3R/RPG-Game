@@ -21,7 +21,7 @@ public class TestBattleResult {
         game.addToParty(arch, bloodDrinker, assassin, support, sigma, spearman, poisoner, hotaru);
 
         game.createBoss(500000, 0);
-        game.tackeGameResult(500);
+        game.getGameResult(500);
 
         assertEquals(game.getBattleResult(), BattleResult.WIN);
     }
@@ -40,7 +40,7 @@ public class TestBattleResult {
         game.addToParty(support1, support2, support3, support4);
 
         game.createBoss(500000, 0);
-        game.tackeGameResult(5);
+        game.getGameResult(5);
 
         assertEquals(game.getParty().get(0).getHealth(), 180);  // 4 саппорта 5 раундов. в раунде 30 хила на чела деф хп 30
     }
@@ -55,7 +55,7 @@ public class TestBattleResult {
         game.addToParty(superHero, hotaru);
 
         game.createBoss(500000, 0);
-        game.tackeGameResult(50);
+        game.getGameResult(50);
 
         assertEquals(game.getBoss().getWeaknessStacks(), 50);
 
@@ -71,10 +71,10 @@ public class TestBattleResult {
         game.addToParty(spearman);
 
         game.createBoss(10000, 0);
-        game.tackeGameResult(50);
+        game.getGameResult(50);
 
-        assertEquals(game.getBoss().getBleedingStacks(), 50);
-        assertEquals(game.getBoss().getHealth(), 3125);
+        assertEquals(50, game.getBoss().getBleedingStacks() );
+        assertEquals(3125, game.getBoss().getHealth());
     }
 
     @Test
@@ -86,10 +86,10 @@ public class TestBattleResult {
         game.addToParty(hotaru);
 
         game.createBoss(10000, 0);
-        game.tackeGameResult(1);
+        game.getGameResult(1);
 
-        assertEquals(game.getBoss().getHealth(), 9940); // 50 наковальня 10 с руки (0 стаков остроты)
-        assertEquals(game.getBoss().getWeaknessStacks(), 1);
+        assertEquals(9940, game.getBoss().getHealth()); // 50 наковальня 10 с руки (0 стаков остроты)
+        assertEquals(1, game.getBoss().getWeaknessStacks());
     }
 
     @Test
@@ -101,10 +101,10 @@ public class TestBattleResult {
         game.addToParty(hotaru);
 
         game.createBoss(10000, 0);
-        game.tackeGameResult(2);
+        game.getGameResult(2);
 
-        assertEquals(game.getBoss().getHealth(), 9920); // 50 наковальня(1раз) и 30 с руки (1 стаков остроты)
-        assertEquals(game.getBoss().getWeaknessStacks(), 2);
+        assertEquals(9920, game.getBoss().getHealth()); // 50 наковальня(1раз) и 30 с руки (1 стаков остроты)
+        assertEquals(2, game.getBoss().getWeaknessStacks());
     }
 
     @Test
@@ -116,10 +116,10 @@ public class TestBattleResult {
         game.addToParty(hotaru);
 
         game.createBoss(10000, 0);
-        game.tackeGameResult(10);
+        game.getGameResult(10);
 
-        assertEquals(game.getBoss().getHealth(), 9400); // 50 наковальня(1раз) и 550 с руки (10 стаков остроты)
-        assertEquals(game.getBoss().getWeaknessStacks(), 10);
+        assertEquals(9400, game.getBoss().getHealth()); // 50 наковальня(1раз) и 550 с руки (10 стаков остроты)
+        assertEquals(10, game.getBoss().getWeaknessStacks());
     }
 
     @Test
@@ -138,9 +138,9 @@ public class TestBattleResult {
         game.addToParty(arch, bloodDrinker, assassin, support, sigma, spearman, poisoner, hotaru);
 
         game.createBoss(500000, 0);
-        game.tackeGameResult(50);
+        game.getGameResult(50);
 
-        assertEquals(game.getBattleResult(), BattleResult.LOSE_ROUNDS);
+        assertEquals(BattleResult.LOSE_ROUNDS, game.getBattleResult());
     }
 
     @Test
@@ -159,9 +159,9 @@ public class TestBattleResult {
         game.addToParty(arch, bloodDrinker, assassin, support, sigma, spearman, poisoner, hotaru);
 
         game.createBoss(500000, 500);
-        game.tackeGameResult(50);
+        game.getGameResult(50);
 
-        assertEquals(game.getBattleResult(), BattleResult.LOSE_DEFEAT);
+        assertEquals( BattleResult.LOSE_DEFEAT, game.getBattleResult());
     }
 
     @Test
@@ -179,9 +179,9 @@ public class TestBattleResult {
         game.addToParty(sigma, support, support2, support3, support4, support5);
 
         game.createBoss(1000, 0);
-        game.tackeGameResult(2);
+        game.getGameResult(2);
 
-        assertEquals(game.getBoss().getHealth(), 865); // каждый раунд + 50 хп т.е 25дмг дефолт 60хп за 2 раунда 135дмг
+        assertEquals(865, game.getBoss().getHealth()); // каждый раунд + 50 хп т.е 25дмг дефолт 60хп за 2 раунда 135дмг
     }
 
 }

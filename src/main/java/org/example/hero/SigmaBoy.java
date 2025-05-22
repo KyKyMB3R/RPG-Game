@@ -9,7 +9,7 @@ public class SigmaBoy extends Hero implements MeleeAttack {
 
     @Override
     public void useMelee(Boss boss) {
-        if (!isAlive) return;
+
         int damage = getHealth()/2;
         boss.takeDamage(damage, bonusDamage);
     }
